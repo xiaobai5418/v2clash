@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V2Clash - V2RayN 转 Clash 配置工具</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔄 V2Clash</h1>
+      <p class="subtitle">V2RayN 节点转 Clash 配置</p>
+    </header>
+
+    <main>
+      <!-- 输入区域 -->
+      <section class="input-section">
+        <h2>📋 粘贴节点链接</h2>
+        <textarea id="input" placeholder="粘贴 V2RayN 节点链接，支持以下格式：&#10;vmess://...&#10;vless://...&#10;trojan://...&#10;ss://...&#10;&#10;每行一个链接，或粘贴整个订阅内容（会自动识别）"></textarea>
+        <div class="btn-group">
+          <button id="btn-parse" class="btn btn-primary">🔍 解析节点</button>
+          <button id="btn-clear" class="btn btn-secondary">🗑️ 清空</button>
+        </div>
+      </section>
+
+      <!-- 解析结果 -->
+      <section id="result-section" class="result-section hidden">
+        <h2>✅ 解析结果 <span id="node-count"></span></h2>
+        <div class="options">
+          <label>
+            代理组模式：
+            <select id="group-type">
+              <option value="select">手动选择 (select)</option>
+              <option value="url-test">自动选择 (url-test)</option>
+              <option value="fallback">故障转移 (fallback)</option>
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" id="add-rules" checked>
+            添加常用分流规则
+          </label>
+        </div>
+        <div id="node-list" class="node-list"></div>
+        <div class="btn-group">
+          <button id="btn-select-all" class="btn btn-secondary">✅ 全选</button>
+          <button id="btn-deselect-all" class="btn btn-secondary">⬜ 取消全选</button>
+          <button id="btn-download" class="btn btn-primary">📥 下载 Clash 配置</button>
+        </div>
+      </section>
+
+      <!-- 预览区域 -->
+      <section id="preview-section" class="preview-section hidden">
+        <h2>👁️ 配置预览</h2>
+        <pre id="preview"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>🔒 所有数据在本地处理，不会上传到服务器</p>
+    </footer>
+  </div>
+
+  <!-- JS 模块 -->
+  <script src="js/parsers/vmess.js"></script>
+  <script src="js/parsers/vless.js"></script>
+  <script src="js/parsers/trojan.js"></script>
+  <script src="js/parsers/ss.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
